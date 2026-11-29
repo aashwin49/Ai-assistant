@@ -36,11 +36,61 @@ $yellow: #f2b84b;
 }
 
 .interview-sidebar {
+  min-width: 0;
   background: #121a25;
   border-right: 1px solid $border;
-  padding: 36px 18px;
+  padding: 28px 18px 28px;
   display: flex;
   flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.sidebar-back-btn,
+.sidebar-logout-btn {
+  border: 1px solid $border;
+  background: rgba(255, 255, 255, 0.03);
+  color: $text-soft;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+
+  &:hover {
+    border-color: $pink;
+    color: #fff;
+    background: rgba($pink, 0.14);
+  }
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba($pink, 0.14);
+  border: 1px solid rgba($pink, 0.4);
+  color: #ffb8cd;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .sidebar-title,
@@ -108,6 +158,7 @@ $yellow: #f2b84b;
 .main-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
   padding-bottom: 24px;
   border-bottom: 1px solid $border;
@@ -120,7 +171,21 @@ $yellow: #f2b84b;
     letter-spacing: -0.045em;
   }
 
-  span {
+  .main-header__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .main-header__role {
+    color: $pink;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .main-header__count {
     min-height: 30px;
     display: inline-flex;
     align-items: center;
@@ -130,6 +195,7 @@ $yellow: #f2b84b;
     color: rgba($text-soft, 0.55);
     font-size: 0.88rem;
     font-weight: 850;
+    flex-shrink: 0;
   }
 }
 
@@ -167,13 +233,15 @@ $yellow: #f2b84b;
   color: $text-main;
   cursor: pointer;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
-  padding: 0 20px;
+  padding: 12px 20px;
   text-align: left;
 
   strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: 1rem;
     font-weight: 900;
     line-height: 1.45;
@@ -261,6 +329,7 @@ $yellow: #f2b84b;
 }
 
 .interview-right {
+  min-width: 0;
   background: #121a25;
   border-left: 1px solid $border;
   padding: 36px 20px;
@@ -286,6 +355,26 @@ $yellow: #f2b84b;
   align-items: center;
   justify-content: center;
   box-shadow: 0 0 22px rgba($green, 0.12);
+
+  &.score-ring--good {
+    background:
+      radial-gradient(circle at center, #121a25 58%, transparent 59%),
+      conic-gradient(
+        $yellow 0deg var(--score-angle),
+        rgba($yellow, 0.14) var(--score-angle) 360deg
+      );
+    box-shadow: 0 0 22px rgba($yellow, 0.12);
+  }
+
+  &.score-ring--focus {
+    background:
+      radial-gradient(circle at center, #121a25 58%, transparent 59%),
+      conic-gradient(
+        $pink 0deg var(--score-angle),
+        rgba($pink, 0.14) var(--score-angle) 360deg
+      );
+    box-shadow: 0 0 22px rgba($pink, 0.12);
+  }
 
   div {
     text-align: center;
@@ -313,6 +402,14 @@ $yellow: #f2b84b;
   font-size: 0.95rem;
   font-weight: 850;
   text-align: center;
+
+  &.score-label--good {
+    color: $yellow;
+  }
+
+  &.score-label--focus {
+    color: #ff6f9f;
+  }
 }
 
 .resume-download-btn {
@@ -421,6 +518,8 @@ $yellow: #f2b84b;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 24px;
+  text-align: center;
 
   h1 {
     margin: 0;
@@ -434,6 +533,13 @@ $yellow: #f2b84b;
     color: rgba($text-soft, 0.62);
     font-weight: 650;
   }
+
+  .empty-home-link {
+    margin-top: 20px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 /* IMPORTANT:
@@ -442,26 +548,34 @@ $yellow: #f2b84b;
 */
 @media (max-width: 850px) {
   .interview-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .interview-sidebar {
+    position: static;
+    height: auto;
+    overflow-y: visible;
     border-right: none;
     border-bottom: 1px solid $border;
-    padding: 24px 18px;
+    padding: 20px 16px;
   }
 
   .sidebar-nav {
     flex-direction: row;
     overflow-x: auto;
+    max-width: 100%;
   }
 
   .sidebar-nav__item {
     min-width: max-content;
   }
 
-  .resume-download-btn {
+  .sidebar-bottom {
     margin-top: 18px;
+  }
+
+  .resume-download-btn {
+    margin-top: 0;
   }
 
   .interview-main {

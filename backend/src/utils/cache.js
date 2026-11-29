@@ -8,12 +8,18 @@ const DEFAULT_TTL_SECONDS = 86400; // 24 hours
  * Same inputs -> same key, regardless of which user submitted them.
  */
 function getCacheKey(resume, selfDescription, jobDescription) {
-  [resume, selfDescription, jobDescription].forEach((val, i) => {
-    if (typeof val !== 'string' || !val.trim()) {
-      throw new Error(`getCacheKey: argument ${i} must be a non-empty string`);
-    }
-  });
-  const combined = `${resume.trim()}::${selfDescription.trim()}::${jobDescription.trim()}`;
+  const normalizedResume = typeof resume === 'string' ? resume.trim() : '';
+  const normalizedSelf = typeof selfDescription === 'string' ? selfDescription.trim() : '';
+  const normalizedJob = typeof jobDescription === 'string' ? jobDescription.trim() : '';
+
+  if (!normalizedJob) {
+    throw new Error('getCacheKey: jobDescription must be a non-empty string');
+  }
+  if (!normalizedResume && !normalizedSelf) {
+    throw new Error('getCacheKey: at least one of resume or selfDescription must be non-empty');
+  }
+
+  const combined = `${normalizedResume}::${normalizedSelf}::${normalizedJob}`;
   return crypto.createHash('sha256').update(combined).digest('hex');
 }
 

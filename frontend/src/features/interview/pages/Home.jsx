@@ -2,6 +2,25 @@ import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../style/home.scss";
 import { useInterview } from "../hooks/useinterview";
+import { useAuth } from "../../auth/hooks/useAuth";
+
+const MAX_RESUME_BYTES = 5 * 1024 * 1024;
+const ALLOWED_EXTENSIONS = [".pdf", ".docx"];
+
+const FOOTER_MODAL_CONTENT = {
+  privacy: {
+    title: "Privacy Policy",
+    body: "Uploaded resumes, self-descriptions, and job descriptions are used solely to generate your personalized interview plan and tailored resume PDF. We do not sell or share your personal data with third parties.",
+  },
+  terms: {
+    title: "Terms of Service",
+    body: "CareerLens AI provides AI-generated interview preparation guidance and resume drafts. Review all generated materials before submitting them to employers.",
+  },
+  help: {
+    title: "Help Center",
+    body: "Paste the full job description on the left, then upload a PDF or DOCX resume (up to 5MB) or write a quick self-description on the right. Click Generate My Interview Strategy to view tailored questions, skill gaps, a 7-day plan, and download an ATS-friendly resume PDF.",
+  },
+};
 
 const formatReportDate = (dateValue) => {
   if (!dateValue) return "Recently created";
@@ -22,38 +41,123 @@ const getScoreClassName = (score) => {
   return "report-card__score report-card__score--focus";
 };
 
+const validateResumeFile = (file) => {
+  if (!file) return "";
+  const lowerName = (file.name || "").toLowerCase();
+  const hasValidExt = ALLOWED_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
+  if (!hasValidExt) {
+    return "Unsupported file format. Please upload a PDF or DOCX file.";
+  }
+  if (file.size > MAX_RESUME_BYTES) {
+    return "Resume file exceeds the 5MB limit. Please upload a smaller file.";
+  }
+  return "";
+};
+
 const Home = () => {
   const [jobDescription, setJobDescription] = useState("");
   const [selfDescription, setSelfDescription] = useState("");
-  const [resumeFileName, setResumeFileName] = useState("");
+  const [resumeFile, setResumeFile] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [activeInfoModal, setActiveInfoModal] = useState(null);
+
   const resumeInputRef = useRef(null);
   const navigate = useNavigate();
-  const { reports, generateReport } = useInterview();
+  const { loading: reportsLoading, reports, generateReport } = useInterview();
+  const { user, handleLogout } = useAuth();
 
   const recentReports = useMemo(() => {
     return Array.isArray(reports) ? reports.slice(0, 6) : [];
   }, [reports]);
 
-  const handleResumeChange = () => {
-    const resumeFile = resumeInputRef.current?.files?.[0];
-    setResumeFileName(resumeFile?.name || "");
+  const totalReportsCount = Array.isArray(reports) ? reports.length : 0;
+
+  const applySelectedFile = (file) => {
+    setErrorMessage("");
+    if (!file) {
+      setResumeFile(null);
+      return;
+    }
+
+    const fileError = validateResumeFile(file);
+    if (fileError) {
+      setErrorMessage(fileError);
+      setResumeFile(null);
+      if (resumeInputRef.current) {
+        resumeInputRef.current.value = "";
+      }
+      return;
+    }
+
+    setResumeFile(file);
+  };
+
+  const handleResumeChange = (event) => {
+    const file = event.target.files?.[0] || null;
+    applySelectedFile(file);
+  };
+
+  const handleClearResume = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setResumeFile(null);
+    if (resumeInputRef.current) {
+      resumeInputRef.current.value = "";
+    }
+  };
+
+  const handleDragOver = (event) => {
+    event.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (event) => {
+    event.preventDefault();
+    setIsDragging(false);
+  };
+
+  const handleDrop = (event) => {
+    event.preventDefault();
+    setIsDragging(false);
+    const droppedFile = event.dataTransfer?.files?.[0] || null;
+    if (droppedFile) {
+      applySelectedFile(droppedFile);
+    }
   };
 
   const handleGenerateReport = async () => {
-    const resumeFile = resumeInputRef.current?.files?.[0];
-    setIsGenerating(true);
+    setErrorMessage("");
 
+    const trimmedJob = jobDescription.trim();
+    const trimmedSelf = selfDescription.trim();
+
+    if (!trimmedJob) {
+      setErrorMessage("Please paste a target job description before generating your strategy.");
+      return;
+    }
+
+    if (!resumeFile && !trimmedSelf) {
+      setErrorMessage("Please upload a resume (PDF/DOCX) or enter a quick self-description.");
+      return;
+    }
+
+    setIsGenerating(true);
     try {
       const data = await generateReport({
-        jobDescription,
-        selfDescription,
+        jobDescription: trimmedJob,
+        selfDescription: trimmedSelf,
         resumeFile,
       });
 
       if (data?._id) {
         navigate(`/interview/${data._id}`);
+      } else {
+        setErrorMessage("Report generated, but no report ID was returned.");
       }
+    } catch (err) {
+      setErrorMessage(err?.message || "Failed to generate interview report. Please try again.");
     } finally {
       setIsGenerating(false);
     }
@@ -65,8 +169,31 @@ const Home = () => {
     }
   };
 
+  const onLogoutClick = async () => {
+    await handleLogout();
+    navigate("/login");
+  };
+
+  const activeModalData = activeInfoModal ? FOOTER_MODAL_CONTENT[activeInfoModal] : null;
+
   return (
     <main className="home">
+      <header className="home-topbar">
+        <div className="home-topbar__brand">
+          <span className="home-topbar__dot" aria-hidden="true" />
+          <strong>CareerLens AI</strong>
+        </div>
+
+        <div className="home-topbar__actions">
+          {user?.username && (
+            <span className="home-topbar__user">Signed in as {user.username}</span>
+          )}
+          <button type="button" className="logout-btn" onClick={onLogoutClick}>
+            Logout
+          </button>
+        </div>
+      </header>
+
       <section className="home__header">
         <h1>
           Create Your Custom{" "}
@@ -86,7 +213,9 @@ const Home = () => {
             <div className="panel-heading">
               <div className="panel-heading__title">
                 <span className="panel-heading__icon">▣</span>
-                <h2>Target Job Description</h2>
+                <h2>
+                  <label htmlFor="jobDescription">Target Job Description</label>
+                </h2>
               </div>
 
               <span className="tag tag--required">Required</span>
@@ -126,17 +255,38 @@ const Home = () => {
                 <span className="tag tag--best">Best Results</span>
               </div>
 
-              <label className="upload-box" htmlFor="resume">
-                <span className="upload-box__icon">↟</span>
+              <div
+                className={
+                  isDragging
+                    ? "upload-box-wrap upload-box-wrap--dragging"
+                    : "upload-box-wrap"
+                }
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onDrop={handleDrop}
+              >
+                <label className="upload-box" htmlFor="resume">
+                  <span className="upload-box__icon">↟</span>
 
-                <span className="upload-box__title">
-                  {resumeFileName || "Click to upload or drag & drop"}
-                </span>
+                  <span className="upload-box__title">
+                    {resumeFile?.name || "Click to upload or drag & drop"}
+                  </span>
 
-                <span className="upload-box__sub">
-                  PDF or DOCX (Max 5MB)
-                </span>
-              </label>
+                  <span className="upload-box__sub">
+                    PDF or DOCX (Max 5MB)
+                  </span>
+                </label>
+
+                {resumeFile && (
+                  <button
+                    type="button"
+                    className="upload-box__clear"
+                    onClick={handleClearResume}
+                  >
+                    Remove file
+                  </button>
+                )}
+              </div>
 
               <input
                 ref={resumeInputRef}
@@ -181,6 +331,12 @@ const Home = () => {
           </div>
         </div>
 
+        {errorMessage && (
+          <div className="home-error" role="alert">
+            {errorMessage}
+          </div>
+        )}
+
         <div className="strategy-card__footer">
           <p>
             AI-Powered Strategy Generation <span>·</span> Approx 30s
@@ -205,14 +361,21 @@ const Home = () => {
             <h2 id="recent-reports-title">Your Interview Plans</h2>
           </div>
 
-          {recentReports.length > 0 && (
+          {totalReportsCount > 0 && (
             <span className="recent-reports__count">
-              {recentReports.length} saved
+              {totalReportsCount > recentReports.length
+                ? `Showing ${recentReports.length} of ${totalReportsCount} saved`
+                : `${totalReportsCount} saved`}
             </span>
           )}
         </div>
 
-        {recentReports.length > 0 ? (
+        {reportsLoading && !isGenerating && recentReports.length === 0 ? (
+          <div className="recent-reports__empty">
+            <strong>Loading your interview plans...</strong>
+            <span>Fetching your saved reports.</span>
+          </div>
+        ) : recentReports.length > 0 ? (
           <div className="reports-list">
             {recentReports.map((report) => {
               const score = Number(report.matchScore ?? 0);
@@ -247,10 +410,38 @@ const Home = () => {
       </section>
 
       <footer className="home__links">
-        <a href="/">Privacy Policy</a>
-        <a href="/">Terms of Service</a>
-        <a href="/">Help Center</a>
+        <button type="button" onClick={() => setActiveInfoModal("privacy")}>
+          Privacy Policy
+        </button>
+        <button type="button" onClick={() => setActiveInfoModal("terms")}>
+          Terms of Service
+        </button>
+        <button type="button" onClick={() => setActiveInfoModal("help")}>
+          Help Center
+        </button>
       </footer>
+
+      {activeModalData && (
+        <div
+          className="info-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="info-modal-title"
+          onClick={() => setActiveInfoModal(null)}
+        >
+          <div className="info-modal" onClick={(e) => e.stopPropagation()}>
+            <h3 id="info-modal-title">{activeModalData.title}</h3>
+            <p>{activeModalData.body}</p>
+            <button
+              type="button"
+              className="button primary-button"
+              onClick={() => setActiveInfoModal(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 };

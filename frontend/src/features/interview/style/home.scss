@@ -31,9 +31,66 @@ $radius-box: 9px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 76px 24px 32px;
+  padding: 28px 24px 32px;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.home-topbar {
+  width: 100%;
+  max-width: 1215px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.home-topbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  font-weight: 850;
+  color: $text-main;
+}
+
+.home-topbar__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: $pink;
+  box-shadow: 0 0 14px rgba($pink, 0.7);
+}
+
+.home-topbar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.home-topbar__user {
+  color: rgba($text-soft, 0.72);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.logout-btn {
+  border: 1px solid $border;
+  background: $card-bg;
+  color: $text-soft;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+
+  &:hover {
+    border-color: $pink;
+    color: #fff;
+    background: rgba($pink, 0.14);
+  }
 }
 
 // ─── Header ────────────────────────────────────────────
@@ -241,27 +298,61 @@ $radius-box: 9px;
 
 // ─── Upload Box ────────────────────────────────────────
 
-.upload-box {
-  min-height: 172px;
+.upload-box-wrap {
+  position: relative;
   background: $input-bg;
   border: 1.5px dashed #334057;
   border-radius: $radius-box;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    transform 0.18s ease;
+
+  &:hover,
+  &.upload-box-wrap--dragging {
+    border-color: $pink;
+    background: #252c40;
+    transform: translateY(-1px);
+  }
+}
+
+.upload-box {
+  min-height: 172px;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 7px;
   cursor: pointer;
-  transition:
-    border-color 0.18s ease,
-    background 0.18s ease,
-    transform 0.18s ease;
+}
+
+.upload-box__clear {
+  display: block;
+  margin: 0 auto 14px;
+  border: 1px solid rgba($pink, 0.4);
+  background: rgba($pink, 0.15);
+  color: #ffb8cd;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
 
   &:hover {
-    border-color: $pink;
-    background: #252c40;
-    transform: translateY(-1px);
+    background: rgba($pink, 0.28);
   }
+}
+
+.home-error {
+  margin: 0 32px 16px;
+  padding: 12px 16px;
+  border-radius: $radius-box;
+  background: rgba($pink, 0.14);
+  border: 1px solid rgba($pink, 0.42);
+  color: #ffb8cd;
+  font-size: 0.94rem;
+  font-weight: 700;
 }
 
 .upload-box__icon {
@@ -585,15 +676,63 @@ $radius-box: 9px;
   gap: 38px;
   margin-top: 34px;
 
-  a {
+  a,
+  button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
     color: rgba($text-soft, 0.58);
     text-decoration: none;
+    font: inherit;
     font-size: 0.94rem;
     font-weight: 750;
 
     &:hover {
       color: $pink;
     }
+  }
+}
+
+.info-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 12, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.info-modal {
+  width: 100%;
+  max-width: 460px;
+  background: $card-bg;
+  border: 1px solid $border;
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+
+  h3 {
+    margin: 0;
+    color: $text-main;
+    font-size: 1.2rem;
+    font-weight: 850;
+  }
+
+  p {
+    margin: 0;
+    color: rgba($text-soft, 0.8);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  button {
+    align-self: flex-end;
   }
 }
 

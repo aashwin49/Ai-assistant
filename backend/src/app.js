@@ -50,10 +50,11 @@ function getCorsOrigin() {
   }
 }
 
+const multer = require("multer")
 const corsOrigin = getCorsOrigin()
 
 
-app.use(express.json()) //middleware
+app.use(express.json({ limit: "2mb" })) //middleware
 app.use(cookieParser())
 app.use(cors({
   origin: corsOrigin,
@@ -69,9 +70,33 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
 // using all the routes here
 app.use("/api/auth", authRouter)
 app.use("/api/interview", interviewRouter)
+
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError) {
+    if (err.code === "LIMIT_FILE_SIZE") {
+      return res.status(400).json({ message: "Resume file is too large. Maximum size is 5MB." });
+    }
+    return res.status(400).json({ message: err.message });
+  }
+
+  if (err?.type === "entity.parse.failed") {
+    return res.status(400).json({ message: "Invalid JSON request body." });
+  }
+
+  if (err?.statusCode) {
+    return res.status(err.statusCode).json({ message: err.message });
+  }
+
+  console.error("Unhandled server error:", err);
+  return res.status(500).json({ message: "Internal server error." });
+});
 
 
 module.exports = app 

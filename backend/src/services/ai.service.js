@@ -1,3 +1,4 @@
+const fs = require("fs");
 const { GoogleGenAI } = require("@google/genai");
 const chromium = require('@sparticuz/chromium');
 const puppeteer = require('puppeteer-core');
@@ -122,10 +123,20 @@ const normalizeObjectItems = (arr) =>
     (item) => item && typeof item === "object" && !Array.isArray(item)
   );
 
+const ALLOWED_SEVERITIES = new Set(["low", "medium", "high"]);
+
+const stripJsonCodeFences = (rawText) =>
+  String(rawText || "")
+    .trim()
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/i, "")
+    .replace(/```$/i, "")
+    .trim();
+
 async function generateInterviewReport(resume, selfDescription, jobDescription) {
   const prompt = `Generate an interview report for the candidate based on the following information:
-Resume: ${resume}
-Self Description: ${selfDescription}
+Resume: ${resume || "Not provided"}
+Self Description: ${selfDescription || "Not provided"}
 Job Description: ${jobDescription}
 
 Return ONLY these exact fields:
@@ -146,37 +157,98 @@ preparationPlan: exactly 7 objects. day must be a number from 1 to 7, focus must
     },
   });
 
-  const parsed = JSON.parse(response.text);
+  if (!response?.text) {
+    throw new Error("AI response was empty.");
+  }
 
-  parsed.matchScore = Number(String(parsed.matchScore).replace("%", ""));
-  parsed.technicalQuestions = normalizeObjectItems(parsed.technicalQuestions);
-  parsed.behavioralQuestions = normalizeObjectItems(parsed.behavioralQuestions);
-  parsed.preparationPlan = normalizeObjectItems(parsed.preparationPlan);
-  parsed.skillGaps = normalizeObjectItems(parsed.skillGaps)
-    .map((gap) => ({
-      ...gap,
-      severity: gap.severity?.toLowerCase(),
+  const parsed = JSON.parse(stripJsonCodeFences(response.text));
+
+  const rawScore = Number(String(parsed.matchScore ?? 0).replace("%", "").trim());
+  parsed.matchScore = Number.isFinite(rawScore)
+    ? Math.min(100, Math.max(0, Math.round(rawScore)))
+    : 0;
+
+  parsed.title = typeof parsed.title === "string" && parsed.title.trim()
+    ? parsed.title.trim()
+    : "Interview Report";
+
+  parsed.technicalQuestions = normalizeObjectItems(parsed.technicalQuestions).filter(
+    (q) => q.question && q.intention && q.answer
+  );
+  parsed.behavioralQuestions = normalizeObjectItems(parsed.behavioralQuestions).filter(
+    (q) => q.question && q.intention && q.answer
+  );
+  parsed.preparationPlan = normalizeObjectItems(parsed.preparationPlan)
+    .filter((p) => p.focus)
+    .map((p, idx) => ({
+      day: Number.isFinite(Number(p.day)) ? Number(p.day) : idx + 1,
+      focus: String(p.focus),
+      tasks: Array.isArray(p.tasks) ? p.tasks.map(String).filter(Boolean) : [],
     }));
+  parsed.skillGaps = normalizeObjectItems(parsed.skillGaps)
+    .filter((gap) => gap.skill)
+    .map((gap) => {
+      const normalizedSeverity = String(gap.severity || "medium").trim().toLowerCase();
+      return {
+        skill: String(gap.skill),
+        severity: ALLOWED_SEVERITIES.has(normalizedSeverity) ? normalizedSeverity : "medium",
+      };
+    });
 
   return parsed;
+}
+
+const LOCAL_CHROME_CANDIDATES = [
+  process.env.PUPPETEER_EXECUTABLE_PATH,
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/Applications/Chromium.app/Contents/MacOS/Chromium",
+  "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+  "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+].filter(Boolean);
+
+async function getPuppeteerLaunchOptions() {
+  if (process.env.PUPPETEER_EXECUTABLE_PATH) {
+    return {
+      executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
+      args: ["--no-sandbox", "--disable-setuid-sandbox"],
+      headless: true,
+    };
+  }
+
+  // @sparticuz/chromium ships a Linux binary that throws ENOEXEC on macOS/Windows local dev.
+  if (process.platform !== "linux") {
+    const localExecutable = LOCAL_CHROME_CANDIDATES.find((candidate) => fs.existsSync(candidate));
+    if (localExecutable) {
+      return {
+        executablePath: localExecutable,
+        args: ["--no-sandbox", "--disable-setuid-sandbox"],
+        headless: true,
+      };
+    }
+  }
+
+  return {
+    args: chromium.args,
+    executablePath: await chromium.executablePath(),
+    headless: chromium.headless,
+  };
 }
 
 async function generatePdfFromHtml(htmlContent) {
   let browser;
 
   try {
-    browser = await puppeteer.launch({
-      args: chromium.args,
-      executablePath: await chromium.executablePath(),
-      headless: chromium.headless,
-    });
+    const launchOptions = await getPuppeteerLaunchOptions();
+    browser = await puppeteer.launch(launchOptions);
 
     const page = await browser.newPage();
-    
-    await page.setJavaScriptEnabled(false);
-    await page.setContent(htmlContent, { waitUntil: "networkidle0" });
 
-    return await page.pdf({
+    await page.setJavaScriptEnabled(false);
+    await page.setContent(htmlContent, { waitUntil: "load", timeout: 30000 });
+
+    const pdfBytes = await page.pdf({
       format: "A4",
       printBackground: true,
       margin: {
@@ -186,6 +258,8 @@ async function generatePdfFromHtml(htmlContent) {
         left: "16mm",
       },
     });
+
+    return Buffer.from(pdfBytes);
   } finally {
     if (browser) {
       await browser.close();
@@ -195,8 +269,8 @@ async function generatePdfFromHtml(htmlContent) {
 
 async function generateResumePdf({ resume, selfDescription, jobDescription }) {
   const prompt = `Generate a resume for the candidate based on the following information:
-Resume: ${resume}
-Self Description: ${selfDescription}
+Resume: ${resume || "Not provided"}
+Self Description: ${selfDescription || "Not provided"}
 Job Description: ${jobDescription}
 The response must be a JSON object with a single field named "html".
 The html value must be a complete HTML document with inline CSS, professional resume formatting, and no external assets.
