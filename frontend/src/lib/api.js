@@ -1,16 +1,21 @@
 import axios from "axios";
 
 const TOKEN_STORAGE_KEY = "careerlens_token";
+let inMemoryToken = null;
 
 export function getStoredToken() {
+  if (inMemoryToken) return inMemoryToken;
   try {
-    return window.localStorage.getItem(TOKEN_STORAGE_KEY);
+    const token = window.localStorage.getItem(TOKEN_STORAGE_KEY);
+    if (token) inMemoryToken = token;
+    return token;
   } catch {
-    return null;
+    return inMemoryToken;
   }
 }
 
 export function setStoredToken(token) {
+  inMemoryToken = token || null;
   try {
     if (token) {
       window.localStorage.setItem(TOKEN_STORAGE_KEY, token);

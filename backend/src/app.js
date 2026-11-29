@@ -51,14 +51,19 @@ function getCorsOrigin() {
 }
 
 const multer = require("multer")
-const corsOrigin = getCorsOrigin()
+const corsOrigin = process.env.FRONTEND_URL
+  ? getCorsOrigin()
+  : [DEFAULT_FRONTEND_URL, "http://127.0.0.1:5173"]
 
 
 app.use(express.json({ limit: "2mb" })) //middleware
 app.use(cookieParser())
 app.use(cors({
   origin: corsOrigin,
-  credentials: true
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  exposedHeaders: ["Content-Disposition", "X-Cache"],
 }))
 
 /* require all the routes here*/

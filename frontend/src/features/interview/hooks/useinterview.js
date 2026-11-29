@@ -110,7 +110,7 @@ export const useInterview = () => {
       document.body.appendChild(link);
       link.click();
       link.remove();
-      window.URL.revokeObjectURL(url);
+      setTimeout(() => window.URL.revokeObjectURL(url), 1000);
       return true;
     } catch (error) {
       const message = await extractApiErrorMessage(
