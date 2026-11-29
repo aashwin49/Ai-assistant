@@ -1,9 +1,4 @@
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:3000",
-  withCredentials: true,
-});
+import api, { clearStoredToken, setStoredToken } from "../../../lib/api";
 
 export async function register({ username, email, password }) {
   const response = await api.post("/api/auth/register", {
@@ -11,6 +6,9 @@ export async function register({ username, email, password }) {
     email,
     password,
   });
+  if (response.data?.token) {
+    setStoredToken(response.data.token);
+  }
   return response.data;
 }
 
@@ -19,12 +17,19 @@ export async function login({ email, password }) {
     email,
     password,
   });
+  if (response.data?.token) {
+    setStoredToken(response.data.token);
+  }
   return response.data;
 }
 
 export async function logout() {
-  const response = await api.get("/api/auth/logout");
-  return response.data;
+  try {
+    const response = await api.get("/api/auth/logout");
+    return response.data;
+  } finally {
+    clearStoredToken();
+  }
 }
 
 export async function getMe() {

@@ -28,8 +28,17 @@ export const AuthProvider = ({ children }) => {
 
     loadCurrentUser();
 
+    const handleUnauthorized = () => {
+      if (isMounted) {
+        setUser(null);
+      }
+    };
+
+    window.addEventListener("careerlens:unauthorized", handleUnauthorized);
+
     return () => {
       isMounted = false;
+      window.removeEventListener("careerlens:unauthorized", handleUnauthorized);
     };
   }, []);
 

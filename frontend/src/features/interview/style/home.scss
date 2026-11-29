@@ -273,10 +273,29 @@ $radius-box: 9px;
 .textarea-wrap--job {
   flex: 1;
   display: flex;
+  flex-direction: column;
+  background: $input-bg;
+  border: 1px solid $border;
+  border-radius: $radius-box;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &:focus-within {
+    border-color: $pink;
+    box-shadow: 0 0 0 3px rgba($pink, 0.13);
+  }
 
   textarea {
-    min-height: 518px;
-    padding-bottom: 44px;
+    flex: 1;
+    min-height: 484px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding-bottom: 10px;
+
+    &:focus {
+      border-color: transparent;
+      box-shadow: none;
+    }
   }
 }
 
@@ -288,12 +307,12 @@ $radius-box: 9px;
 }
 
 .char-count {
-  position: absolute;
-  right: 18px;
-  bottom: 14px;
+  align-self: flex-end;
+  padding: 6px 18px 12px;
   color: rgba($text-muted, 0.9);
   font-size: 0.91rem;
   font-weight: 650;
+  pointer-events: none;
 }
 
 // ─── Upload Box ────────────────────────────────────────
