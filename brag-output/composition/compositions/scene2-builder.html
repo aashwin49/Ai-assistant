@@ -1,0 +1,399 @@
+<template id="scene2-builder-template">
+  <div
+    data-composition-id="scene2-builder"
+    data-width="1920"
+    data-height="1080"
+    data-duration="5.5"
+  >
+    <div class="s2-canvas">
+      <div id="s2-header" class="s2-header">
+        <h1>Create Your Custom <span>Interview Plan</span></h1>
+        <p data-layout-ignore>Let our AI analyze the job requirements and your unique profile to build a winning strategy.</p>
+      </div>
+
+      <div id="s2-card" class="s2-card">
+        <div class="s2-grid">
+          <div class="s2-panel s2-panel--left">
+            <div class="s2-panel-head">
+              <div class="s2-panel-title">
+                <span class="s2-panel-icon" data-layout-ignore>▣</span>
+                <span data-layout-ignore>Target Job Description</span>
+              </div>
+              <span class="s2-badge-pink" data-layout-ignore>Required</span>
+            </div>
+
+            <div class="s2-jd-box">
+              <div class="s2-jd-lines">
+                <div id="jd-line-1" class="s2-jd-role" data-layout-ignore>Senior Frontend Engineer</div>
+                <div id="jd-line-2" data-layout-ignore>• Build high-scale React and TypeScript interfaces</div>
+                <div id="jd-line-3" data-layout-ignore>• Design resilient API integrations and GraphQL caching</div>
+                <div id="jd-line-4" data-layout-ignore>• Lead frontend architecture, testing, and CI/CD delivery</div>
+              </div>
+              <div class="s2-jd-count" data-layout-ignore>184 / 5000 chars</div>
+            </div>
+          </div>
+
+          <div class="s2-panel s2-panel--right">
+            <div class="s2-panel-head">
+              <div class="s2-panel-title">
+                <span class="s2-panel-icon" data-layout-ignore>♙</span>
+                <span data-layout-ignore>Your Profile</span>
+              </div>
+            </div>
+
+            <div class="s2-field-row">
+              <span data-layout-ignore>Upload Resume</span>
+              <span class="s2-badge-pink" data-layout-ignore>Best Results</span>
+            </div>
+
+            <div id="s2-upload-box" class="s2-upload-box">
+              <span class="s2-upload-icon" data-layout-ignore>↟</span>
+              <span id="s2-upload-title" class="s2-upload-title" data-layout-ignore>Click to upload or drag &amp; drop</span>
+              <span class="s2-upload-sub" data-layout-ignore>PDF or DOCX (Max 5MB)</span>
+            </div>
+
+            <div class="s2-self-box" data-layout-ignore>
+              5 years building React &amp; Node.js apps, leading UI performance and component systems.
+            </div>
+
+            <div class="s2-notice-box" data-layout-ignore>
+              <span class="s2-notice-dot">i</span>
+              <span>Either a Resume or a Self Description is required to generate a personalized plan.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="s2-footer">
+          <span class="s2-footer-meta" data-layout-ignore>AI-Powered Strategy Generation · Approx 30s</span>
+          <div id="s2-cta" class="s2-cta" data-layout-ignore>★ Generate My Interview Strategy</div>
+        </div>
+
+        <div id="s2-drag-chip" class="s2-drag-chip" data-layout-ignore>alex_rivera_resume.pdf</div>
+        <svg id="s2-cursor" class="s2-cursor" viewBox="0 0 28 28" fill="none">
+          <path
+            d="M5 3L23 14L14 16.5L10.5 25L5 3Z"
+            fill="#FFFFFF"
+            stroke="#070b13"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene2-builder"] .s2-canvas {
+        width: 1920px;
+        height: 1080px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 88px;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-header h1 {
+        font-size: 56px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        color: #f3f6fb;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-header h1 span {
+        color: #ff4f9a;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-header p {
+        margin-top: 10px;
+        font-size: 22px;
+        font-weight: 600;
+        color: #aeb8cc;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-card {
+        position: relative;
+        width: 1580px;
+        background: #151b25;
+        border: 1px solid #2b3444;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.52);
+      }
+
+      [data-composition-id="scene2-builder"] .s2-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 580px;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-panel {
+        padding: 34px 38px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-panel--left {
+        border-right: 1px solid #2b3444;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-panel--right {
+        gap: 20px;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-panel-title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 24px;
+        font-weight: 800;
+        color: #f3f6fb;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-panel-icon {
+        color: #ff4f9a;
+        font-size: 24px;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-badge-pink {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 14px;
+        border-radius: 8px;
+        background: #c80057;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-jd-box {
+        flex: 1;
+        background: #22283a;
+        border: 1px solid #303a4f;
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-jd-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: #e5eaf5;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-jd-role {
+        font-size: 24px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-jd-count {
+        align-self: flex-end;
+        color: #a6b1c7;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-field-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 800;
+        color: #f3f6fb;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-upload-box {
+        min-height: 185px;
+        background: #22283a;
+        border: 2px dashed #3d4b66;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 20px;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-upload-icon {
+        font-size: 38px;
+        font-weight: 800;
+        color: #ff4f9a;
+        line-height: 1;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-upload-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #f3f6fb;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-upload-sub {
+        font-size: 17px;
+        font-weight: 600;
+        color: #b0bacf;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-self-box {
+        background: #22283a;
+        border: 1px solid #c80057;
+        border-radius: 12px;
+        padding: 18px 22px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: #e2e8f4;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-notice-box {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #17315f;
+        border: 1px solid #244a83;
+        border-radius: 12px;
+        padding: 16px 20px;
+        color: #d3e2ff;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-notice-dot {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #7bc0ff;
+        color: #0b1c3a;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-footer {
+        background: #121822;
+        border-top: 1px solid #2b3444;
+        padding: 22px 38px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-footer-meta {
+        color: #aeb8cc;
+        font-size: 19px;
+        font-weight: 700;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-cta {
+        min-width: 440px;
+        height: 64px;
+        border-radius: 12px;
+        background: #c80057;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        box-shadow: 0 14px 34px rgba(200, 0, 87, 0.35);
+      }
+
+      [data-composition-id="scene2-builder"] .s2-drag-chip {
+        position: absolute;
+        left: 0;
+        top: 0;
+        padding: 14px 22px;
+        border-radius: 12px;
+        background: #1b2436;
+        border: 2px solid #ff4f9a;
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 800;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      [data-composition-id="scene2-builder"] .s2-cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 34px;
+        height: 34px;
+        pointer-events: none;
+        z-index: 20;
+        opacity: 0;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = '[data-composition-id="scene2-builder"]';
+        const tl = gsap.timeline({ paused: true });
+
+        tl.set([root + " #s2-header", root + " #s2-card"], { opacity: 0, y: 28 }, 0);
+        tl.set(
+          [root + " #jd-line-1", root + " #jd-line-2", root + " #jd-line-3", root + " #jd-line-4"],
+          { opacity: 0, y: 12 },
+          0
+        );
+        tl.set(root + " #s2-drag-chip", { opacity: 0, x: 1160, y: 100, scale: 1 }, 0);
+        tl.set(root + " #s2-cursor", { opacity: 0, x: 1360, y: 130 }, 0);
+
+        tl.to(root + " #s2-header", { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+        tl.to(root + " #s2-card", { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+
+        tl.to(root + " #jd-line-1", { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.65);
+        tl.to(root + " #jd-line-2", { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.85);
+        tl.to(root + " #jd-line-3", { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 1.05);
+        tl.to(root + " #jd-line-4", { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 1.25);
+
+        // Simulated resume drop at 1.84s local (5.34s global beat)
+        tl.to(root + " #s2-cursor", { opacity: 1, x: 1180, y: 170, duration: 0.4, ease: "power2.out" }, 1.15);
+        tl.to(root + " #s2-drag-chip", { opacity: 1, x: 1040, y: 185, duration: 0.35, ease: "power2.out" }, 1.4);
+        tl.to(root + " #s2-drag-chip", { x: 1000, y: 200, scale: 0.92, opacity: 0, duration: 0.25, ease: "power2.in" }, 1.75);
+        tl.set(root + " #s2-upload-title", { innerText: "alex_rivera_resume.pdf" }, 1.84);
+        tl.to(root + " #s2-upload-box", { borderColor: "#ff4f9a", backgroundColor: "#272f45", duration: 0.2 }, 1.84);
+
+        // Cursor clicks Generate CTA at 3.59s local (7.09s global beat)
+        tl.to(root + " #s2-cursor", { x: 1320, y: 618, duration: 0.65, ease: "power2.inOut" }, 2.6);
+        tl.to(root + " #s2-cta", { scale: 0.96, duration: 0.1, ease: "power2.in" }, 3.52);
+        tl.set(root + " #s2-cta", { innerText: "★ Generating Strategy..." }, 3.59);
+        tl.to(root + " #s2-cta", { scale: 1, backgroundColor: "#a90049", duration: 0.15, ease: "power2.out" }, 3.62);
+
+        // Exit cleanly into Scene 3 near strong cue 8.74s (5.24s local)
+        tl.to([root + " #s2-header", root + " #s2-card"], { opacity: 0, scale: 0.97, duration: 0.3, ease: "power2.in" }, 5.2);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene2-builder"] = tl;
+      })();
+    </script>
+  </div>
+</template>

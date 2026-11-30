@@ -6,12 +6,20 @@ A full-stack, AI-powered career platform that parses resumes, analyzes skill gap
 
 ---
 
+## Demo
+
+[![Watch CareerLens AI Demo](brag-output/brag.jpg)](brag-output/brag.mp4)
+
+> Click the preview above to watch the 20-second application walkthrough ([brag-output/brag.mp4](brag-output/brag.mp4)).
+
+---
+
 ## Features
 
-- **Resume parsing & skill-gap analysis** — upload a resume PDF and a job description; Gemini extracts skills, scores the match, and identifies gaps.
+- **Resume parsing & skill-gap analysis** — upload a resume (PDF or DOCX) or enter a quick self-description alongside a job description; Gemini extracts skills, scores the match, and identifies gaps.
 - **AI-generated interview prep** — role-specific technical and behavioral questions, each with the interviewer's intent and a model answer, plus a 7-day preparation plan.
 - **AI-driven resume generation** — submit a job description and get back a tailored, ATS-optimized resume, rendered to a polished PDF via Gemini (content) + Puppeteer (HTML → PDF).
-- **JWT authentication** — secure signup/login with HTTP-only cookies and a token blacklist on logout.
+- **JWT authentication** — secure signup/login with HTTP-only cookies, automatic `Authorization: Bearer` fallback when cross-site cookies are blocked, and a token blacklist on logout.
 - **Redis caching layer** — Gemini API responses are cached by content hash, cutting repeat-request latency by up to 98% (see [Redis Caching](#redis-caching-layer) below).
 
 ## Tech Stack

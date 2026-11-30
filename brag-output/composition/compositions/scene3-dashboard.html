@@ -1,0 +1,528 @@
+<template id="scene3-dashboard-template">
+  <div
+    data-composition-id="scene3-dashboard"
+    data-width="1920"
+    data-height="1080"
+    data-duration="7.0"
+  >
+    <div class="s3-canvas">
+      <div id="s3-dash" class="s3-dashboard">
+        <aside class="s3-sidebar">
+          <div class="s3-kicker" data-layout-ignore>Sections</div>
+          <div class="s3-nav-list">
+            <div id="s3-nav-tech" class="s3-nav-item s3-nav-item--active" data-layout-ignore>
+              <span>&lt;&gt;</span>
+              <span>Technical Questions</span>
+            </div>
+            <div id="s3-nav-behav" class="s3-nav-item" data-layout-ignore>
+              <span>▱</span>
+              <span>Behavioral Questions</span>
+            </div>
+            <div id="s3-nav-roadmap" class="s3-nav-item" data-layout-ignore>
+              <span>➤</span>
+              <span>Road Map</span>
+            </div>
+          </div>
+
+          <div class="s3-download-area">
+            <div id="s3-pdf-toast" class="s3-pdf-toast" data-layout-ignore>ATS resume PDF ready</div>
+            <div id="s3-download-btn" class="s3-download-btn" data-layout-ignore>★ Download Resume</div>
+          </div>
+        </aside>
+
+        <div class="s3-main">
+          <div class="s3-main-head">
+            <div>
+              <div class="s3-main-role" data-layout-ignore>Senior Frontend Engineer</div>
+              <h2 id="s3-main-title" class="s3-main-title">Technical Questions</h2>
+            </div>
+            <span id="s3-main-count" class="s3-main-pill" data-layout-ignore>5 questions</span>
+          </div>
+
+          <div class="s3-main-body">
+            <div id="s3-view-tech" class="s3-view-layer">
+              <div class="s3-q-card">
+                <div class="s3-q-head" data-layout-ignore>
+                  <span class="s3-q-badge">Q1</span>
+                  <span>How would you architect client-side caching and optimistic updates in React?</span>
+                </div>
+                <div class="s3-q-body">
+                  <span class="s3-tag-purple" data-layout-ignore>Intention</span>
+                  <p class="s3-q-text" data-layout-ignore>Evaluates state synchronization, stale-while-revalidate strategies, and rollback safety.</p>
+                  <span class="s3-tag-green" data-layout-ignore>Model Answer</span>
+                  <p class="s3-q-text" data-layout-ignore>Normalize entities by ID, track mutation snapshots for deterministic rollback, and invalidate scoped queries.</p>
+                </div>
+              </div>
+
+              <div class="s3-q-card">
+                <div class="s3-q-head" data-layout-ignore>
+                  <span class="s3-q-badge">Q2</span>
+                  <span>Walk through diagnosing and eliminating a React rendering bottleneck.</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="s3-view-roadmap" class="s3-view-layer" style="opacity: 0;">
+              <div class="s3-roadmap-card">
+                <div class="s3-q-head" data-layout-ignore>
+                  <span class="s3-q-badge">D1</span>
+                  <span>React Architecture &amp; Rendering Performance</span>
+                </div>
+                <p class="s3-roadmap-tasks" data-layout-ignore>Profile memoization boundaries, batching, and virtualized lists.</p>
+              </div>
+              <div class="s3-roadmap-card">
+                <div class="s3-q-head" data-layout-ignore>
+                  <span class="s3-q-badge">D2</span>
+                  <span>GraphQL Caching &amp; State Synchronization</span>
+                </div>
+                <p class="s3-roadmap-tasks" data-layout-ignore>Practice normalized cache invalidation and optimistic mutation flows.</p>
+              </div>
+              <div class="s3-roadmap-card">
+                <div class="s3-q-head" data-layout-ignore>
+                  <span class="s3-q-badge">D3</span>
+                  <span>System Design &amp; CI/CD Reliability</span>
+                </div>
+                <p class="s3-roadmap-tasks" data-layout-ignore>Design frontend observability, canary rollouts, and automated visual checks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="s3-right">
+          <div class="s3-score-box">
+            <div class="s3-kicker" data-layout-ignore>Match Score</div>
+            <div class="s3-ring-wrap">
+              <svg class="s3-ring-svg" width="170" height="170" viewBox="0 0 170 170">
+                <circle cx="85" cy="85" r="70" fill="none" stroke="#1e3128" stroke-width="14" />
+                <circle
+                  id="s3-ring-arc"
+                  cx="85"
+                  cy="85"
+                  r="70"
+                  fill="none"
+                  stroke="#57c96b"
+                  stroke-width="14"
+                  stroke-linecap="round"
+                  stroke-dasharray="439.82"
+                  stroke-dashoffset="439.82"
+                />
+              </svg>
+              <div class="s3-ring-center">
+                <div id="s3-score-num" class="s3-ring-num">0</div>
+                <div class="s3-ring-pct" data-layout-ignore>%</div>
+              </div>
+            </div>
+            <div class="s3-score-caption" data-layout-ignore>Strong match for this role</div>
+          </div>
+
+          <div class="s3-skill-box">
+            <div class="s3-kicker" data-layout-ignore>Skill Gaps</div>
+            <div class="s3-skill-pills">
+              <div id="s3-gap-1" class="s3-skill-pill s3-skill-pill--high" data-layout-ignore>Distributed System Design</div>
+              <div id="s3-gap-2" class="s3-skill-pill s3-skill-pill--medium" data-layout-ignore>GraphQL Cache Policies</div>
+              <div id="s3-gap-3" class="s3-skill-pill s3-skill-pill--low" data-layout-ignore>CI/CD Canary Pipelines</div>
+            </div>
+          </div>
+        </aside>
+
+        <svg id="s3-cursor" class="s3-cursor" viewBox="0 0 28 28" fill="none">
+          <path
+            d="M5 3L23 14L14 16.5L10.5 25L5 3Z"
+            fill="#FFFFFF"
+            stroke="#070b13"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene3-dashboard"] .s3-canvas {
+        width: 1920px;
+        height: 1080px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 56px 88px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-dashboard {
+        position: relative;
+        width: 1700px;
+        height: 880px;
+        background: #111821;
+        border: 1px solid #2b3444;
+        border-radius: 22px;
+        display: grid;
+        grid-template-columns: 340px minmax(0, 1fr) 360px;
+        overflow: hidden;
+        box-shadow: 0 34px 100px rgba(0, 0, 0, 0.55);
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-sidebar {
+        background: #121a25;
+        border-right: 1px solid #2b3444;
+        padding: 36px 24px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-kicker {
+        color: #aeb8cc;
+        font-size: 16px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        margin-bottom: 22px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-nav-item {
+        height: 58px;
+        border-radius: 10px;
+        padding: 0 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 20px;
+        font-weight: 800;
+        color: #bcc6d9;
+        border: 1px solid transparent;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-nav-item--active {
+        background: #c80057;
+        border-color: #e01b6f;
+        color: #ffffff;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-download-area {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-pdf-toast {
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: #153321;
+        border: 1px solid #2e7d4f;
+        color: #b8f7ce;
+        font-size: 17px;
+        font-weight: 700;
+        opacity: 0;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-download-btn {
+        height: 64px;
+        border-radius: 14px;
+        background: #c80057;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 800;
+        box-shadow: 0 14px 30px rgba(200, 0, 87, 0.28);
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-main {
+        background: #131b26;
+        padding: 36px 42px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-main-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #2b3444;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-main-role {
+        color: #ff4f9a;
+        font-size: 16px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 6px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-main-title {
+        font-size: 32px;
+        font-weight: 900;
+        color: #f3f6fb;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-main-pill {
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: #1e2636;
+        color: #d7dde8;
+        font-size: 17px;
+        font-weight: 800;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-main-body {
+        position: relative;
+        margin-top: 26px;
+        height: 670px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-view-layer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-q-card {
+        background: #1d2435;
+        border: 1px solid #343e53;
+        border-radius: 14px;
+        padding: 22px 24px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-q-head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 21px;
+        font-weight: 800;
+        color: #f3f6fb;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-q-badge {
+        padding: 5px 12px;
+        border-radius: 7px;
+        background: #c80057;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-q-body {
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid #30394b;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-tag-purple {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 4px 12px;
+        border-radius: 6px;
+        background: #352b63;
+        color: #d8ceff;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-tag-green {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 4px 12px;
+        border-radius: 6px;
+        background: #163a24;
+        color: #9ff0b8;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-q-text {
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: #e0e6f2;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-roadmap-card {
+        background: #1d2435;
+        border: 1px solid #343e53;
+        border-radius: 14px;
+        padding: 22px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-roadmap-tasks {
+        font-size: 18px;
+        font-weight: 600;
+        color: #d7dde8;
+        padding-left: 60px;
+        line-height: 1.5;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-right {
+        background: #121a25;
+        border-left: 1px solid #2b3444;
+        padding: 36px 26px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-score-box {
+        padding-bottom: 30px;
+        border-bottom: 1px solid #2b3444;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-ring-wrap {
+        position: relative;
+        width: 170px;
+        height: 170px;
+        margin: 10px 0 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-ring-svg {
+        position: absolute;
+        inset: 0;
+        transform: rotate(-90deg);
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-ring-center {
+        text-align: center;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-ring-num {
+        font-size: 48px;
+        font-weight: 900;
+        color: #f3f6fb;
+        line-height: 1;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-ring-pct {
+        font-size: 18px;
+        font-weight: 800;
+        color: #c5cedf;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-score-caption {
+        font-size: 20px;
+        font-weight: 800;
+        color: #7ee38f;
+        text-align: center;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-skill-box {
+        padding-top: 28px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-skill-pills {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-skill-pill {
+        padding: 15px 18px;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-skill-pill--high {
+        background: #3a1729;
+        border: 1px solid #8a2650;
+        color: #ffb0cc;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-skill-pill--medium {
+        background: #352912;
+        border: 1px solid #7c5c1f;
+        color: #ffe094;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-skill-pill--low {
+        background: #143220;
+        border: 1px solid #2b6e44;
+        color: #9ff0b8;
+      }
+
+      [data-composition-id="scene3-dashboard"] .s3-cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 34px;
+        height: 34px;
+        pointer-events: none;
+        z-index: 20;
+        opacity: 0;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = '[data-composition-id="scene3-dashboard"]';
+        const tl = gsap.timeline({ paused: true });
+
+        tl.set(root + " #s3-dash", { opacity: 0, scale: 0.98, y: 20 }, 0);
+        tl.set([root + " #s3-gap-1", root + " #s3-gap-2", root + " #s3-gap-3"], { opacity: 0, x: 24 }, 0);
+        tl.set(root + " #s3-view-tech", { opacity: 1, y: 0 }, 0);
+        tl.set(root + " #s3-view-roadmap", { opacity: 0, y: 20 }, 0);
+        tl.set(root + " #s3-cursor", { opacity: 0, x: 260, y: 300 }, 0);
+        tl.set(root + " #s3-pdf-toast", { opacity: 0, y: 10 }, 0);
+
+        tl.to(root + " #s3-dash", { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
+
+        // Match score ring sweep
+        tl.to(root + " #s3-ring-arc", { attr: { "stroke-dashoffset": 61.57 }, duration: 1.4, ease: "power2.out" }, 0.4);
+        tl.set(root + " #s3-score-num", { innerText: "24" }, 0.65);
+        tl.set(root + " #s3-score-num", { innerText: "52" }, 0.95);
+        tl.set(root + " #s3-score-num", { innerText: "74" }, 1.3);
+        tl.set(root + " #s3-score-num", { innerText: "86" }, 1.65);
+
+        // Skill gaps reveal on beat grid (global 10.93s, 11.46s, 12.02s -> local 1.93s, 2.46s, 3.02s)
+        tl.to(root + " #s3-gap-1", { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 1.93);
+        tl.to(root + " #s3-gap-2", { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 2.46);
+        tl.to(root + " #s3-gap-3", { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 3.02);
+
+        // Switch to Road Map on strong cue 13.11s global (4.11s local)
+        tl.to(root + " #s3-cursor", { opacity: 1, x: 190, y: 252, duration: 0.55, ease: "power2.inOut" }, 3.35);
+        tl.to(root + " #s3-view-tech", { opacity: 0, y: -16, duration: 0.22, ease: "power2.in" }, 3.95);
+        tl.set(root + " #s3-nav-tech", { backgroundColor: "transparent", borderColor: "transparent", color: "#bcc6d9" }, 4.11);
+        tl.set(root + " #s3-nav-roadmap", { backgroundColor: "#c80057", borderColor: "#e01b6f", color: "#ffffff" }, 4.11);
+        tl.set(root + " #s3-main-title", { innerText: "Road Map" }, 4.11);
+        tl.set(root + " #s3-main-count", { innerText: "7 days" }, 4.11);
+        tl.to(root + " #s3-view-roadmap", { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 4.15);
+
+        // Click Download Resume at 14.73s global (5.73s local)
+        tl.to(root + " #s3-cursor", { x: 190, y: 808, duration: 0.55, ease: "power2.inOut" }, 5.05);
+        tl.to(root + " #s3-download-btn", { scale: 0.96, duration: 0.1, ease: "power2.in" }, 5.68);
+        tl.to(root + " #s3-download-btn", { scale: 1, duration: 0.14, ease: "power2.out" }, 5.8);
+        tl.to(root + " #s3-pdf-toast", { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 5.85);
+
+        tl.to(root + " #s3-dash", { opacity: 0, scale: 0.98, duration: 0.35, ease: "power2.in" }, 6.65);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene3-dashboard"] = tl;
+      })();
+    </script>
+  </div>
+</template>

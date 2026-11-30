@@ -1,0 +1,91 @@
+<template id="scene4-outro-template">
+  <div
+    data-composition-id="scene4-outro"
+    data-width="1920"
+    data-height="1080"
+    data-duration="4.0"
+  >
+    <div class="s4-canvas">
+      <div class="s4-wrap">
+        <div id="s4-brand" class="s4-brand">
+          <span class="s4-dot" aria-hidden="true"></span>
+          <span>CareerLens AI</span>
+        </div>
+        <p id="s4-tagline" class="s4-tagline">Create Your Custom Interview Plan</p>
+        <div id="s4-url" class="s4-url">ai-assistant-iota-ten.vercel.app</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene4-outro"] .s4-canvas {
+        width: 1920px;
+        height: 1080px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 56px 88px;
+      }
+
+      [data-composition-id="scene4-outro"] .s4-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+      }
+
+      [data-composition-id="scene4-outro"] .s4-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 80px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        color: #f3f6fb;
+      }
+
+      [data-composition-id="scene4-outro"] .s4-dot {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #ff2d87;
+        box-shadow: 0 0 28px rgba(255, 45, 135, 0.85);
+      }
+
+      [data-composition-id="scene4-outro"] .s4-tagline {
+        font-size: 38px;
+        font-weight: 700;
+        color: #d7dde8;
+      }
+
+      [data-composition-id="scene4-outro"] .s4-url {
+        margin-top: 12px;
+        padding: 16px 34px;
+        border-radius: 999px;
+        background: #c80057;
+        color: #ffffff;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        box-shadow: 0 16px 40px rgba(200, 0, 87, 0.35);
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const root = '[data-composition-id="scene4-outro"]';
+        const tl = gsap.timeline({ paused: true });
+
+        tl.set([root + " #s4-brand", root + " #s4-tagline", root + " #s4-url"], { opacity: 0, y: 24 }, 0);
+        tl.to(root + " #s4-brand", { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.25);
+        tl.to(root + " #s4-tagline", { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.65);
+        // Strong cue 17.47s global -> 1.47s local
+        tl.to(root + " #s4-url", { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 1.38);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene4-outro"] = tl;
+      })();
+    </script>
+  </div>
+</template>

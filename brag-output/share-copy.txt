@@ -1,0 +1,3 @@
+Paste a job description, drop your resume, and CareerLens AI builds your match score, skill gaps, 7-day interview roadmap, and a tailored ATS resume PDF.
+
+https://ai-assistant-iota-ten.vercel.app
