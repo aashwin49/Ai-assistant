@@ -1,4 +1,8 @@
-import api, { clearStoredToken, setStoredToken } from "../../../lib/api";
+import api, {
+  clearStoredTokens,
+  getStoredRefreshToken,
+  setStoredTokens,
+} from "../../../lib/api";
 
 export async function register({ username, email, password }) {
   const response = await api.post("/api/auth/register", {
@@ -6,9 +10,10 @@ export async function register({ username, email, password }) {
     email,
     password,
   });
-  if (response.data?.token) {
-    setStoredToken(response.data.token);
-  }
+  setStoredTokens({
+    accessToken: response.data?.accessToken,
+    refreshToken: response.data?.refreshToken,
+  });
   return response.data;
 }
 
@@ -17,18 +22,23 @@ export async function login({ email, password }) {
     email,
     password,
   });
-  if (response.data?.token) {
-    setStoredToken(response.data.token);
-  }
+  setStoredTokens({
+    accessToken: response.data?.accessToken,
+    refreshToken: response.data?.refreshToken,
+  });
   return response.data;
 }
 
 export async function logout() {
   try {
-    const response = await api.get("/api/auth/logout");
+    const refreshToken = getStoredRefreshToken();
+    const response = await api.post(
+      "/api/auth/logout",
+      refreshToken ? { refreshToken } : {}
+    );
     return response.data;
   } finally {
-    clearStoredToken();
+    clearStoredTokens();
   }
 }
 

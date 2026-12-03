@@ -19,7 +19,7 @@ A full-stack, AI-powered career platform that parses resumes, analyzes skill gap
 - **Resume parsing & skill-gap analysis** — upload a resume (PDF or DOCX) or enter a quick self-description alongside a job description; Gemini extracts skills, scores the match, and identifies gaps.
 - **AI-generated interview prep** — role-specific technical and behavioral questions, each with the interviewer's intent and a model answer, plus a 7-day preparation plan.
 - **AI-driven resume generation** — submit a job description and get back a tailored, ATS-optimized resume, rendered to a polished PDF via Gemini (content) + Puppeteer (HTML → PDF).
-- **JWT authentication** — secure signup/login with HTTP-only cookies, automatic `Authorization: Bearer` fallback when cross-site cookies are blocked, and a token blacklist on logout.
+- **JWT authentication** — secure signup/login with short-lived access tokens (`15m`), rotating refresh tokens (`7d`) in HTTP-only cookies plus `Authorization: Bearer` fallback, automatic refresh on expiry, and token blacklisting on logout.
 - **Redis caching layer** — Gemini API responses are cached by content hash, cutting repeat-request latency by up to 98% (see [Redis Caching](#redis-caching-layer) below).
 
 ## Tech Stack
@@ -40,7 +40,7 @@ backend/    Express REST API, deployed on Render
     config/       DB and Redis connection setup
     controllers/  Request handlers (auth, interview/report generation)
     middlewares/  JWT auth guard, file upload (multer)
-    models/       Mongoose schemas (User, InterviewReport, Blacklist)
+    models/       Mongoose schemas (User, InterviewReport, RefreshToken, Blacklist)
     routes/       API route definitions
     services/     Gemini API + Puppeteer PDF generation
     utils/        Redis caching helpers
@@ -100,6 +100,8 @@ npm run dev
 GOOGLE_GENAI_API_KEY=
 MONGO_URI=
 JWT_SECRET=
+JWT_ACCESS_SECRET=    # optional, defaults to JWT_SECRET
+JWT_REFRESH_SECRET=   # optional, defaults to JWT_SECRET
 REDIS_URL=
 FRONTEND_URL=http://localhost:5173
 ```
