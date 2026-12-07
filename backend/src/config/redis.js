@@ -2,6 +2,7 @@ const Redis = require('ioredis');
 
 let redisClient = null;
 let isRedisAvailable = false;
+let hasConnectedOnce = false;
 
 /**
  * Initializes the Redis client once. Safe to call multiple times — subsequent
@@ -10,26 +11,48 @@ let isRedisAvailable = false;
 function initRedis() {
   if (redisClient) return redisClient;
 
-  if (!process.env.REDIS_URL) {
+  const rawUrl = process.env.REDIS_URL?.trim();
+  if (!rawUrl) {
     console.warn('[Redis] REDIS_URL not set — caching disabled, app will call Gemini directly.');
     return null;
   }
 
-  redisClient = new Redis(process.env.REDIS_URL, {
-    maxRetriesPerRequest: 2,
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(rawUrl);
+  } catch (err) {
+    console.error('[Redis] Invalid REDIS_URL — caching disabled:', err.message);
+    return null;
+  }
+
+  const requiresTls =
+    parsedUrl.protocol === 'rediss:' || parsedUrl.hostname.endsWith('.upstash.io');
+
+  if (requiresTls && parsedUrl.protocol === 'redis:') {
+    parsedUrl.protocol = 'rediss:';
+  }
+
+  redisClient = new Redis(parsedUrl.toString(), {
+    tls: requiresTls ? { servername: parsedUrl.hostname } : undefined,
+    family: 0,
+    keepAlive: 30000,
+    connectTimeout: 10000,
+    enableOfflineQueue: false,
+    maxRetriesPerRequest: 1,
     retryStrategy(times) {
-      if (times > 3) {
-        console.error('[Redis] Giving up after 3 retries — running without cache.');
-        return null; // stop retrying, ioredis will emit 'error' and stay disconnected
+      if (!hasConnectedOnce && times > 5) {
+        console.error('[Redis] Giving up after 5 initial retries — running without cache.');
+        return null;
       }
-      return Math.min(times * 200, 1000);
+      return Math.min(times * 1000, 30000);
     },
-    lazyConnect: true, // don't block app startup waiting on Redis
+    lazyConnect: true,
   });
 
-  redisClient.on('connect', () => {
+  redisClient.on('ready', () => {
+    hasConnectedOnce = true;
     isRedisAvailable = true;
-    console.log('[Redis] Connected.');
+    console.log('[Redis] Connected and ready.');
   });
 
   redisClient.on('error', (err) => {
@@ -38,6 +61,10 @@ function initRedis() {
   });
 
   redisClient.on('close', () => {
+    isRedisAvailable = false;
+  });
+
+  redisClient.on('end', () => {
     isRedisAvailable = false;
   });
 
@@ -54,7 +81,7 @@ function getRedisClient() {
 }
 
 function isReady() {
-  return isRedisAvailable;
+  return isRedisAvailable && redisClient?.status === 'ready';
 }
 
 module.exports = { initRedis, getRedisClient, isReady };
